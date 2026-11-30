@@ -1,306 +1,265 @@
 .hero {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    position: relative;
-    overflow: hidden;
-    padding-top: 80px;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 124px 0 80px;
+  border-bottom: 1px solid var(--border);
 }
 
-/* Marquee */
-.marqueeWrapper {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 0;
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr);
+  gap: 64px;
+  align-items: center;
 }
 
-.marqueeText {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    white-space: nowrap;
-    font-size: 10vw;
-    font-weight: 800;
-    color: rgba(26, 35, 85, 0.12);
-    animation: marqueeScroll 30s linear infinite;
-    text-transform: uppercase;
-    letter-spacing: 0.02em;
+.copyColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
-@keyframes marqueeScroll {
-    0% {
-        transform: translateY(-50%) translateX(0%);
-    }
-
-    100% {
-        transform: translateY(-50%) translateX(-50%);
-    }
+.statusRow {
+  margin-bottom: 24px;
 }
 
-/* Glows */
-.glowGold {
-    position: absolute;
-    top: -100px;
-    right: -100px;
-    width: 500px;
-    height: 500px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(196, 168, 79, 0.08) 0%, transparent 70%);
-    pointer-events: none;
-    z-index: 0;
+.statusPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  box-shadow: var(--shadow-sm);
 }
 
-.glowNavy {
-    position: absolute;
-    bottom: -150px;
-    left: -100px;
-    width: 600px;
-    height: 600px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(26, 35, 85, 0.25) 0%, transparent 70%);
-    pointer-events: none;
-    z-index: 0;
+.statusDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--status-green);
+  box-shadow: 0 0 0 4px var(--status-green-soft);
 }
 
-/* Container */
-.container {
-    max-width: var(--container-width);
-    margin: 0 auto;
-    padding: var(--container-padding);
-    position: relative;
-    z-index: 1;
-    width: 100%;
+.identityLine {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 16px;
+  letter-spacing: 0.01em;
 }
 
-.content {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 60px;
+.dotSep {
+  margin: 0 6px;
+  color: var(--ink-muted);
 }
 
-/* Text Side */
-.textSide {
-    flex: 1;
+.headline {
+  font-size: clamp(2.35rem, 4.4vw, 3.65rem);
+  font-weight: 800;
+  line-height: 1.07;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  max-width: 18ch;
+  margin-bottom: 20px;
 }
 
-.badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 20px;
-    background: rgba(196, 168, 79, 0.1);
-    border: 1px solid rgba(196, 168, 79, 0.3);
-    border-radius: var(--radius-full);
-    font-size: 0.85rem;
-    font-weight: 500;
-    color: var(--color-accent-light);
-    margin-bottom: 24px;
-    animation: badgePulse 3s ease-in-out infinite;
+.subheadline {
+  font-size: 1.06rem;
+  line-height: 1.7;
+  color: var(--ink-muted);
+  max-width: 54ch;
+  margin-bottom: 32px;
 }
 
-.badgeDot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #4ade80;
-    animation: dotPulse 2s ease-in-out infinite;
-}
-
-@keyframes dotPulse {
-
-    0%,
-    100% {
-        opacity: 1;
-    }
-
-    50% {
-        opacity: 0.4;
-    }
-}
-
-@keyframes badgePulse {
-
-    0%,
-    100% {
-        box-shadow: 0 0 0 0 rgba(196, 168, 79, 0);
-    }
-
-    50% {
-        box-shadow: 0 0 0 6px rgba(196, 168, 79, 0.05);
-    }
-}
-
-.title {
-    font-size: 3.5rem;
-    font-weight: 800;
-    line-height: 1.15;
-    margin-bottom: 16px;
-    letter-spacing: -0.02em;
-}
-
-.nameAccent {
-    background: var(--gradient-gold);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-
-/* Role Bar — LinkedIn Style */
-.roleBar {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 24px;
-    padding: 12px 0;
-    border-top: 1px solid rgba(196, 168, 79, 0.15);
-    border-bottom: 1px solid rgba(196, 168, 79, 0.15);
-}
-
-.role {
-    font-size: 1.1rem;
-    font-weight: 500;
-    color: var(--color-text-secondary);
-}
-
-.roleDivider {
-    color: var(--color-accent);
-    font-weight: 300;
-    font-size: 1.3rem;
-}
-
-.description {
-    color: var(--color-text-muted);
-    font-size: 1rem;
-    line-height: 1.7;
-    margin-bottom: 32px;
-    max-width: 520px;
-}
-
-/* Actions */
 .actions {
-    display: flex;
-    gap: 16px;
-    flex-wrap: wrap;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 44px;
+}
+
+.btnPrimary,
+.btnSecondary,
+.btnGhost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: var(--radius-full);
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .btnPrimary {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 14px 30px;
-    background: var(--gradient-gold);
-    color: var(--color-primary-dark);
-    font-weight: 600;
-    font-size: 0.95rem;
-    border-radius: var(--radius-full);
-    transition: var(--transition-normal);
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-ink);
+  will-change: transform;
 }
 
 .btnPrimary:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 30px rgba(196, 168, 79, 0.3);
+  background: var(--btn-primary-hover);
+  box-shadow: var(--shadow-md);
 }
 
-.btnOutline {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 14px 30px;
-    background: transparent;
-    color: var(--color-accent);
-    font-weight: 600;
-    font-size: 0.95rem;
-    border-radius: var(--radius-full);
-    border: 2px solid var(--color-accent);
-    transition: var(--transition-normal);
+.btnSecondary {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
 }
 
-.btnOutline:hover {
-    background: rgba(196, 168, 79, 0.1);
-    transform: translateY(-3px);
+.btnSecondary:hover {
+  background: var(--surface-hover);
+  border-color: var(--ink-muted);
+  transform: translateY(-2px);
 }
 
-/* Photo Side */
-.photoSide {
-    flex-shrink: 0;
+.btnGhost {
+  padding: 0 14px;
+  color: var(--ink-secondary);
 }
 
-.photoWrapper {
-    width: 350px;
-    height: 420px;
-    border-radius: var(--radius-xl);
-    overflow: hidden;
-    border: 2px solid rgba(196, 168, 79, 0.2);
-    background: var(--color-surface);
-    position: relative;
+.btnGhost:hover {
+  color: var(--ink);
+  background: var(--surface-subtle);
 }
 
-.photoWrapper img {
+.metaStrip {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.metaItem dt {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+.metaItem dd {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Portrait Card */
+.mediaColumn {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.portraitCard {
+  width: 100%;
+  max-width: 400px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 12px;
+  box-shadow: var(--shadow-md);
+  transition: transform var(--transition-normal), border-color var(--transition-normal);
+}
+
+.portraitCard:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+}
+
+.portraitFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: calc(var(--radius-xl) - 8px);
+  overflow: hidden;
+  background: var(--surface-subtle);
+}
+
+.portraitParallax {
+  position: relative;
+  width: 100%;
+  height: 112%;
+  top: -6%;
+  will-change: transform;
+}
+
+.portraitImage {
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 420ms var(--ease-out);
+}
+
+.portraitCard:hover .portraitImage {
+  transform: scale(1.025);
+}
+
+.portraitFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 8px 4px;
+  gap: 12px;
+}
+
+.portraitName {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.portraitCoord {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 960px) {
+  .hero {
+    min-height: auto;
+    padding: 112px 0 64px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .mediaColumn {
+    justify-content: flex-start;
+  }
+
+  .portraitCard {
+    max-width: 340px;
+  }
+}
+
+@media (max-width: 600px) {
+  .metaStrip {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .actions {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
+  }
 
-.photoPlaceholder {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    color: var(--color-text-muted);
-    font-size: 0.9rem;
-    background: linear-gradient(135deg, var(--color-surface) 0%, var(--color-primary-dark) 100%);
-}
-
-/* Responsive */
-@media (max-width: 900px) {
-    .content {
-        flex-direction: column-reverse;
-        text-align: center;
-    }
-
-    .title {
-        font-size: 2.5rem;
-    }
-
-    .roleBar {
-        justify-content: center;
-    }
-
-    .description {
-        max-width: 100%;
-    }
-
-    .actions {
-        justify-content: center;
-    }
-
-    .photoWrapper {
-        width: 250px;
-        height: 300px;
-    }
-}
-
-@media (max-width: 480px) {
-    .title {
-        font-size: 2rem;
-    }
-
-    .actions {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .btnPrimary,
-    .btnOutline {
-        justify-content: center;
-    }
+  .btnPrimary,
+  .btnSecondary {
+    flex: 1 1 auto;
+  }
 }

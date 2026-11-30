@@ -1,8 +1,6 @@
-'use client';
-
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
-import ScrollAnimationWrapper from '@/components/ScrollAnimationWrapper';
+import Career from '@/sections/Career';
 import Contact from '@/sections/Contact';
 import Experience from '@/sections/Experience';
 import Hero from '@/sections/Hero';
@@ -14,21 +12,12 @@ export default function Home() {
     <>
       <Header />
       <main>
-        <ScrollAnimationWrapper isHero>
-          <Hero />
-        </ScrollAnimationWrapper>
-        <ScrollAnimationWrapper>
-          <Tools />
-        </ScrollAnimationWrapper>
-        <ScrollAnimationWrapper>
-          <Projects />
-        </ScrollAnimationWrapper>
-        <ScrollAnimationWrapper>
-          <Experience />
-        </ScrollAnimationWrapper>
-        <ScrollAnimationWrapper>
-          <Contact />
-        </ScrollAnimationWrapper>
+        <Hero />
+        <Tools />
+        <Career />
+        <Projects />
+        <Experience />
+        <Contact />
       </main>
       <Footer />
     </>

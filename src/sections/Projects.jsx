@@ -1,173 +1,348 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
+import { projectCategories, projects } from '@/data/portfolio';
+import { Flip, gsap, ScrollTrigger, useGSAP } from '@/lib/gsap';
 import styles from './Projects.module.css';
 
-const projects = [
-    {
-        title: 'Company Profile & Logistics Monitoring System',
-        role: 'Frontend Developer',
-        description: 'Company profile website paired with advanced logistics monitoring dashboard. Features real-time tracking via interactive map displaying strategic delivery location markers. Complete ecosystem with API integration connecting frontend and admin dashboard.',
-        techStack: ['Next.js', 'React', 'Laravel', 'REST API', 'Maps', 'Admin Dashboard'],
-        color: '#FF6B6B',
-    },
-    {
-        title: 'Wigra Production House Company Profile & CMS',
-        role: 'Frontend Developer',
-        description: 'Company profile and CMS platform for Wigra Production House. Built the React frontend views for the monolithic Laravel dashboard, then developed a React company profile frontend that fetches content through API microservices.',
-        techStack: ['React', 'Laravel', 'REST API', 'CMS', 'Microservices', 'Monolith'],
-        color: '#C4A84F',
-    },
-   
-   
-    {
-        title: 'AR Board Games',
-        role: 'Game Product Designer',
-        description: 'Interactive augmented reality board game integrating physical cards with digital AR experience. Designed custom game cards, packaging, and comprehensive gameplay guidance document. Built with Unity, featuring real-time AR tracking for immersive gaming experience.',
-        techStack: ['Unity', 'AR Technology', 'C#', 'Card Design', '3D Modeling', 'Game Design'],
-        color: '#FA709A',
-    },
-    {
-        title: "iQuarium Mobile & Ecosystem",
-        role: "Frontend Developer & Mobile Developer",
-        description: "iQuarium is an e-learning and e-commerce platform for ornamental fish enthusiasts. Features a mobile app built with Android Studio (Java), company profile website (HTML, Bootstrap), and admin dashboard (Laravel), all seamlessly connected via APIs.",
-        techStack: ["Android Studio", "Java", "HTML", "Bootstrap", "Laravel", "REST API"],
-        color: "#8B5CF6",
-    },
-    {
-        title: 'Hafidz Catering Mobile App Design',
-        role: 'UI/UX Designer',
-        description: 'Mobile application UI/UX design for Hafidz Catering, a catering service provider serving individuals, schools, and events. Comprehensive case study featuring user research, wireframes, prototypes, and design system implementation for seamless catering ordering experience.',
-        techStack: ['Figma', 'UI Design', 'UX Design', 'User Research', 'Wireframing', 'Prototyping'],
-        color: '#00D4FF',
-    },
-];
-
 export default function Projects() {
-    const [showAll, setShowAll] = useState(false);
-    const [selectedProject, setSelectedProject] = useState(null);
-    const displayed = showAll ? projects : projects.slice(0, 4);
+  const sectionRef = useRef(null);
+  const gridRef = useRef(null);
+  const modalPanelRef = useRef(null);
+  const flipStateRef = useRef(null);
 
-    const getProjectImage = (project) => {
-        if (project.title === "Company Profile & Logistics Monitoring System") {
-            return "/mjp.png";
-        } else if (project.title === "Wigra Production House Company Profile & CMS") {
-            return "/wigra.png";
-        } else if (project.title === "AR Board Games") {
-            return "/ar.png";
-        } else if (project.title === "Hafidz Catering Mobile App Design") {
-            return "/ui_ux.png";
-        } else if (project.title === "iQuarium Mobile & Ecosystem") {
-            return "/iQuarium Mobile & Webiste.png";
+  const [activeFilter, setActiveFilter] = useState('All');
+  const [selectedProject, setSelectedProject] = useState(null);
+
+  const filteredProjects =
+    activeFilter === 'All'
+      ? projects
+      : projects.filter((p) => p.filterGroup === activeFilter);
+
+  // Initial scroll reveal + Featured parallax
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.set('[data-project="card"]', { y: 28, autoAlpha: 0 });
+        ScrollTrigger.batch('[data-project="card"]', {
+          start: 'top 86%',
+          once: true,
+          onEnter: (batch) =>
+            gsap.to(batch, {
+              y: 0,
+              autoAlpha: 1,
+              duration: 0.68,
+              stagger: 0.09,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity,visibility',
+            }),
+        });
+
+        const featuredFrame = sectionRef.current?.querySelector('[data-project="parallax"]');
+        if (featuredFrame) {
+          gsap.fromTo(
+            featuredFrame,
+            { yPercent: -4 },
+            {
+              yPercent: 4,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: featuredFrame,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 1,
+              },
+            }
+          );
         }
-        return null;
+      });
+    },
+    { scope: sectionRef }
+  );
+
+  // GSAP Flip transition on filter change
+  useGSAP(
+    () => {
+      const state = flipStateRef.current;
+      if (!state) return;
+      flipStateRef.current = null;
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reducedMotion) return;
+
+      Flip.from(state, {
+        duration: 0.55,
+        ease: 'power3.inOut',
+        stagger: 0.04,
+        simple: true,
+        nested: true,
+        onEnter: (elements) =>
+          gsap.fromTo(
+            elements,
+            { autoAlpha: 0, y: 18, scale: 0.96 },
+            {
+              autoAlpha: 1,
+              y: 0,
+              scale: 1,
+              duration: 0.45,
+              stagger: 0.05,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity,visibility',
+            }
+          ),
+      });
+    },
+    { scope: gridRef, dependencies: [activeFilter] }
+  );
+
+  // Modal GSAP entrance
+  useGSAP(
+    () => {
+      if (!selectedProject || !modalPanelRef.current) return;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reducedMotion) return;
+
+      gsap.fromTo(
+        modalPanelRef.current,
+        { scale: 0.96, y: 18, autoAlpha: 0 },
+        {
+          scale: 1,
+          y: 0,
+          autoAlpha: 1,
+          duration: 0.35,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity,visibility',
+        }
+      );
+    },
+    { dependencies: [selectedProject] }
+  );
+
+  useEffect(() => {
+    if (!selectedProject) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setSelectedProject(null);
     };
+    window.addEventListener('keydown', onKeyDown);
 
-    return (
-        <section id="projects" className={styles.projects}>
-            <div className={styles.container}>
-                <h2 className={styles.sectionTitle}>Featured Projects</h2>
-                <p className={styles.sectionSubtitle}>Here are some of my recent projects</p>
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [selectedProject]);
 
-                <div className={styles.grid}>
-                    {displayed.map((project, idx) => (
-                        <div 
-                            key={idx} 
-                            className={styles.card}
-                            onClick={() => setSelectedProject(project)}
-                            style={{ cursor: 'pointer' }}
-                        >
-                            <div className={styles.cardThumb} style={{ background: `linear-gradient(135deg, ${project.color}22, ${project.color}08)` }}>
-                                {getProjectImage(project) ? (
-                                    <img 
-                                        src={getProjectImage(project)} 
-                                        alt={project.title} 
-                                        style={{ 
-                                            width: '100%', 
-                                            height: '100%', 
-                                            objectFit: 'cover',
-                                            objectPosition: 'center center',
-                                            display: 'block'
-                                        }} 
-                                    />
-                                ) : (
-                                    <div className={styles.cardThumbContent}>
-                                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke={project.color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
-                                            <line x1="8" y1="21" x2="16" y2="21" />
-                                            <line x1="12" y1="17" x2="12" y2="21" />
-                                        </svg>
-                                    </div>
-                                )}
-                            </div>
+  const handleFilterClick = (category) => {
+    if (category === activeFilter) return;
+    const cards = gridRef.current?.querySelectorAll('[data-project="card"]');
+    if (cards?.length) {
+      flipStateRef.current = Flip.getState(cards);
+    }
+    setActiveFilter(category);
+  };
 
-                            <div className={styles.cardBody}>
-                                <h3 className={styles.cardTitle}>{project.title}</h3>
-                                <p className={styles.cardRole}>{project.role}</p>
-                                <p className={styles.cardDesc}>{project.description}</p>
+  return (
+    <section id="projects" ref={sectionRef} className={styles.section}>
+      <div className="container">
+        <div className={styles.headerRow}>
+          <div>
+            <span className="sectionEyebrow">03 / Selected Projects</span>
+            <h2 className="sectionHeading">Products, dashboards, and interactive systems.</h2>
+            <p className="sectionLead">
+              A curated set of web platforms, mobile ecosystems, and product design work—ready to expand with upcoming internship and freelance case studies.
+            </p>
+          </div>
 
-                                <div className={styles.techStack}>
-                                    {project.techStack.map((tech, i) => (
-                                        <span key={i} className={styles.techPill}>{tech}</span>
-                                    ))}
-                                </div>
-                            </div>
-                        </div>
-                    ))}
-                </div>
+          <div className={styles.filterBar} role="group" aria-label="Filter projects by category">
+            {projectCategories.map((category) => {
+              const isActive = category === activeFilter;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  aria-pressed={isActive}
+                  className={`${styles.filterBtn} ${isActive ? styles.filterBtnActive : ''}`}
+                  onClick={() => handleFilterClick(category)}
+                >
+                  {category}
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
-                {projects.length > 4 && (
-                    <div className={styles.showMore}>
-                        <button onClick={() => setShowAll(!showAll)} className={styles.showMoreBtn}>
-                            {showAll ? 'Show Less' : 'Show More'}
-                        </button>
+        <div ref={gridRef} className={styles.grid}>
+          {filteredProjects.map((project, idx) => {
+            const isFeatured = activeFilter === 'All' && project.featured;
+            const displayIndex = `0${idx + 1}`;
+
+            return (
+              <article
+                key={project.id}
+                data-project="card"
+                data-flip-id={project.id}
+                className={`${styles.card} ${isFeatured ? styles.featuredCard : ''}`}
+              >
+                <button
+                  type="button"
+                  className={styles.cardButton}
+                  onClick={() => setSelectedProject(project)}
+                  aria-label={`Inspect case study: ${project.title}`}
+                >
+                  <div className={styles.stage}>
+                    <div
+                      className={styles.browserFrame}
+                      data-project={isFeatured ? 'parallax' : undefined}
+                    >
+                      <div className={styles.browserBar} aria-hidden="true">
+                        <span className={styles.windowDots}>
+                          <span />
+                          <span />
+                          <span />
+                        </span>
+                        <span className={styles.browserLabel}>{project.category}</span>
+                      </div>
+                      <div className={styles.shotBox}>
+                        <Image
+                          src={project.image}
+                          alt={project.title}
+                          fill
+                          sizes={
+                            isFeatured
+                              ? '(max-width: 960px) 100vw, 560px'
+                              : '(max-width: 960px) 100vw, 520px'
+                          }
+                          className={styles.shotImage}
+                        />
+                      </div>
                     </div>
-                )}
+                  </div>
+
+                  <div className={styles.cardBody}>
+                    <div className={styles.cardMeta}>
+                      <span className={styles.metaIndex}>{displayIndex}</span>
+                      <span className={styles.metaPill}>{project.category}</span>
+                      <span className={styles.metaYear}>{project.year}</span>
+                    </div>
+
+                    <h3 className={styles.cardTitle}>{project.title}</h3>
+                    <p className={styles.cardRole}>{project.role}</p>
+                    <p className={styles.cardSummary}>{project.summary}</p>
+
+                    {isFeatured && project.highlights?.length > 0 && (
+                      <ul className={styles.featuredHighlights}>
+                        {project.highlights.map((point) => (
+                          <li key={point} className={styles.highlightItem}>
+                            <span className={styles.highlightDot} aria-hidden="true" />
+                            <span>{point}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+
+                    <div className={styles.cardFooter}>
+                      <div className={styles.techRow}>
+                        {project.techStack.slice(0, isFeatured ? 5 : 4).map((tech) => (
+                          <span key={tech} className={styles.techPill}>
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                      <span className={styles.inspectCue}>
+                        {isFeatured ? 'Inspect Case Study' : 'Details'}
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <path d="M5 12h14M13 5l7 7-7 7" />
+                        </svg>
+                      </span>
+                    </div>
+                  </div>
+                </button>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+
+      {selectedProject && (
+        <div
+          className={styles.modalBackdrop}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="project-modal-title"
+          onClick={() => setSelectedProject(null)}
+        >
+          <div
+            ref={modalPanelRef}
+            className={styles.modalPanel}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              className={styles.modalClose}
+              onClick={() => setSelectedProject(null)}
+              aria-label="Close project details"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M18 6L6 18M6 6l12 12" />
+              </svg>
+            </button>
+
+            <div className={styles.modalStage}>
+              <div className={styles.modalFrame}>
+                <Image
+                  src={selectedProject.image}
+                  alt={selectedProject.title}
+                  fill
+                  sizes="(max-width: 768px) 95vw, 760px"
+                  className={styles.modalImage}
+                />
+              </div>
             </div>
 
-            {selectedProject && (
-                <div className={styles.modal} onClick={() => setSelectedProject(null)}>
-                    <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
-                        <button 
-                            className={styles.modalClose}
-                            onClick={() => setSelectedProject(null)}
-                        >
-                            ✕
-                        </button>
+            <div className={styles.modalBody}>
+              <div className={styles.modalMetaRow}>
+                <span className={styles.metaPill}>{selectedProject.category}</span>
+                <span className={styles.modalMetaItem}>{selectedProject.role}</span>
+                <span className={styles.modalYear}>{selectedProject.year}</span>
+              </div>
 
-                        {getProjectImage(selectedProject) ? (
-                            <img 
-                                src={getProjectImage(selectedProject)} 
-                                alt={selectedProject.title}
-                                className={styles.modalImage}
-                            />
-                        ) : (
-                            <div className={styles.modalImagePlaceholder} style={{ background: `linear-gradient(135deg, ${selectedProject.color}22, ${selectedProject.color}08)` }}>
-                                <svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke={selectedProject.color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
-                                    <line x1="8" y1="21" x2="16" y2="21" />
-                                    <line x1="12" y1="17" x2="12" y2="21" />
-                                </svg>
-                            </div>
-                        )}
+              <h3 id="project-modal-title" className={styles.modalTitle}>
+                {selectedProject.title}
+              </h3>
+              <p className={styles.modalDesc}>{selectedProject.description}</p>
 
-                        <div className={styles.modalDetails}>
-                            <h2 className={styles.modalTitle}>{selectedProject.title}</h2>
-                            <p className={styles.modalRole}>{selectedProject.role}</p>
-                            <p className={styles.modalDesc}>{selectedProject.description}</p>
-
-                            <div className={styles.modalTechStack}>
-                                <h3>Technologies Used:</h3>
-                                <div className={styles.techStackList}>
-                                    {selectedProject.techStack.map((tech, i) => (
-                                        <span key={i} className={styles.techPill}>{tech}</span>
-                                    ))}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+              {selectedProject.highlights?.length > 0 && (
+                <div className={styles.modalHighlightsWrap}>
+                  <h4 className={styles.modalSectionLabel}>Key Outcomes &amp; Scope</h4>
+                  <ul className={styles.modalHighlights}>
+                    {selectedProject.highlights.map((point) => (
+                      <li key={point} className={styles.highlightItem}>
+                        <span className={styles.highlightDot} aria-hidden="true" />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-            )}
-        </section>
-    );
+              )}
+
+              <div className={styles.modalStackWrap}>
+                <h4 className={styles.modalSectionLabel}>Technologies</h4>
+                <div className={styles.techRow}>
+                  {selectedProject.techStack.map((tech) => (
+                    <span key={tech} className={styles.techPill}>
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  );
 }
