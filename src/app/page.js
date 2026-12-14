@@ -1,20 +1,21 @@
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
-import Career from '@/sections/Career';
+import AboutCareer from '@/sections/AboutCareer';
 import Contact from '@/sections/Contact';
 import Experience from '@/sections/Experience';
 import Hero from '@/sections/Hero';
 import Projects from '@/sections/Projects';
-import Tools from '@/sections/Tools';
 
 export default function Home() {
   return (
     <>
+      <a href="#main-content" className="skipLink">
+        Skip to content
+      </a>
       <Header />
-      <main>
+      <main id="main-content">
         <Hero />
-        <Tools />
-        <Career />
+        <AboutCareer />
         <Projects />
         <Experience />
         <Contact />

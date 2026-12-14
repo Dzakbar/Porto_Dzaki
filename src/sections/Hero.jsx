@@ -1,16 +1,14 @@
 'use client';
 
 import { useRef } from 'react';
-import Image from 'next/image';
 import { profile } from '@/data/portfolio';
 import { gsap, SplitText, useGSAP } from '@/lib/gsap';
 import styles from './Hero.module.css';
 
 export default function Hero() {
   const heroRef = useRef(null);
-  const headlineRef = useRef(null);
-  const primaryBtnRef = useRef(null);
-  const portraitImgRef = useRef(null);
+  const nameRef = useRef(null);
+  const contactBtnRef = useRef(null);
 
   useGSAP(
     (context, contextSafe) => {
@@ -20,83 +18,78 @@ export default function Hero() {
         let split;
         const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
+        tl.from('[data-hero="note"]', {
+          y: 16,
+          autoAlpha: 0,
+          duration: 0.55,
+          stagger: 0.08,
+          clearProps: 'transform,opacity,visibility',
+        });
+
         tl.from(
-          '[data-hero="lead"]',
+          '[data-hero="box"]',
           {
-            y: 20,
+            scale: 0.96,
             autoAlpha: 0,
-            duration: 0.65,
-            stagger: 0.08,
+            duration: 0.6,
             clearProps: 'transform,opacity,visibility',
           },
-          0
+          0.1
         );
 
-        if (headlineRef.current) {
-          split = SplitText.create(headlineRef.current, {
-            type: 'lines',
-            mask: 'lines',
+        if (nameRef.current) {
+          split = SplitText.create(nameRef.current, {
+            type: 'chars',
+            mask: 'chars',
           });
-
           tl.from(
-            split.lines,
+            split.chars,
             {
               yPercent: 105,
               autoAlpha: 0,
-              duration: 0.85,
-              stagger: 0.09,
+              duration: 0.65,
+              stagger: 0.03,
               ease: 'power4.out',
               clearProps: 'transform,opacity,visibility',
             },
-            0.08
+            0.16
+          );
+        }
+
+        const connectors = heroRef.current?.querySelectorAll('[data-hero="draw"]');
+        if (connectors?.length) {
+          connectors.forEach((path) => {
+            const len = path.getTotalLength();
+            gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
+          });
+          tl.to(
+            connectors,
+            {
+              strokeDashoffset: 0,
+              duration: 0.75,
+              stagger: 0.08,
+              ease: 'power2.out',
+            },
+            0.25
           );
         }
 
         tl.from(
           '[data-hero="tail"]',
           {
-            y: 20,
+            y: 18,
             autoAlpha: 0,
-            duration: 0.68,
+            duration: 0.6,
             stagger: 0.08,
             clearProps: 'transform,opacity,visibility',
           },
-          '-=0.48'
-        ).from(
-          '[data-hero="portrait"]',
-          {
-            y: 28,
-            scale: 0.96,
-            autoAlpha: 0,
-            duration: 0.85,
-            clearProps: 'transform,opacity,visibility',
-          },
-          0.16
+          0.32
         );
 
-        // Scrubbed portrait image parallax
-        if (portraitImgRef.current) {
-          gsap.fromTo(
-            portraitImgRef.current,
-            { yPercent: -4 },
-            {
-              yPercent: 6,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: heroRef.current,
-                start: 'top top',
-                end: 'bottom top',
-                scrub: 1,
-              },
-            }
-          );
-        }
-
-        // Subtle magnetic pull on primary CTA
-        const btn = primaryBtnRef.current;
+        const btn = contactBtnRef.current;
         if (btn) {
-          const xTo = gsap.quickTo(btn, 'x', { duration: 0.32, ease: 'power3.out' });
-          const yTo = gsap.quickTo(btn, 'y', { duration: 0.32, ease: 'power3.out' });
+          const xTo = gsap.quickTo(btn, 'x', { duration: 0.3, ease: 'power3.out' });
+          const yTo = gsap.quickTo(btn, 'y', { duration: 0.3, ease: 'power3.out' });
 
           const onMove = contextSafe((e) => {
             const rect = btn.getBoundingClientRect();
@@ -129,15 +122,15 @@ export default function Hero() {
     { scope: heroRef }
   );
 
-  const scrollToCareer = (e) => {
+  const scrollToContact = (e) => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reducedMotion) return;
-    const target = document.querySelector('#career');
+    const target = document.querySelector('#contact');
     if (!target) return;
     e.preventDefault();
     gsap.to(window, {
-      duration: 0.85,
-      scrollTo: { y: target, offsetY: 76 },
+      duration: 0.9,
+      scrollTo: { y: target, offsetY: 52 },
       ease: 'power3.inOut',
     });
   };
@@ -145,82 +138,125 @@ export default function Hero() {
   return (
     <section id="home" ref={heroRef} className={styles.hero}>
       <div className="container">
-        <div className={styles.grid}>
-          <div className={styles.copyColumn}>
-            <div className={styles.statusRow} data-hero="lead">
-              <span className={styles.statusPill}>
-                <span className={styles.statusDot} aria-hidden="true" />
-                {profile.availability}
+        <div className={styles.centerStage}>
+          <div className={styles.topCallouts}>
+            <div className={styles.calloutLeft} data-hero="note">
+              <span className={`${styles.highlighterTag} ${styles.tagMint}`}>
+                {profile.heroNoteLeft}
+              </span>
+              <svg className={styles.connectorLeft} width="72" height="36" viewBox="0 0 72 36" fill="none" aria-hidden="true">
+                <path
+                  data-hero="draw"
+                  d="M4 6 C 28 8, 46 16, 66 32"
+                  stroke="currentColor"
+                  strokeWidth="1.4"
+                  strokeLinecap="round"
+                />
+                <path
+                  data-hero="draw"
+                  d="M58 31 L 67 33 L 64 24"
+                  stroke="currentColor"
+                  strokeWidth="1.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </div>
+
+            <p className={`scriptNote ${styles.introScript}`} data-hero="note">
+              my name is
+            </p>
+
+            <div className={styles.calloutRight} data-hero="note">
+              <svg className={styles.connectorRight} width="72" height="36" viewBox="0 0 72 36" fill="none" aria-hidden="true">
+                <path
+                  data-hero="draw"
+                  d="M68 6 C 44 8, 26 16, 6 32"
+                  stroke="currentColor"
+                  strokeWidth="1.4"
+                  strokeLinecap="round"
+                />
+                <path
+                  data-hero="draw"
+                  d="M14 31 L 5 33 L 8 24"
+                  stroke="currentColor"
+                  strokeWidth="1.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <span className={`${styles.highlighterTag} ${styles.tagActive}`}>
+                {profile.heroNoteRight}
               </span>
             </div>
-
-            <p className={styles.identityLine} data-hero="lead">
-              {profile.name} <span className={styles.dotSep}>·</span> {profile.roles.join(' / ')}
-            </p>
-
-            <h1 ref={headlineRef} className={styles.headline}>
-              {profile.headline}
-            </h1>
-
-            <p className={styles.subheadline} data-hero="tail">
-              {profile.subheadline}
-            </p>
-
-            <div className={styles.actions} data-hero="tail">
-              <a
-                ref={primaryBtnRef}
-                href="#career"
-                className={styles.btnPrimary}
-                onClick={scrollToCareer}
-              >
-                Explore Career
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M5 12h14M13 5l7 7-7 7" />
-                </svg>
-              </a>
-              <a href={profile.cvUrl} download className={styles.btnSecondary}>
-                Download CV
-              </a>
-              <a href={`mailto:${profile.email}`} className={styles.btnGhost}>
-                Email Me
-              </a>
-            </div>
-
-            <dl className={styles.metaStrip} data-hero="tail">
-              <div className={styles.metaItem}>
-                <dt>Current</dt>
-                <dd>PT Kuantum &amp; FlyRank AI</dd>
-              </div>
-              <div className={styles.metaItem}>
-                <dt>Education</dt>
-                <dd>IPB University · SWE</dd>
-              </div>
-              <div className={styles.metaItem}>
-                <dt>Base</dt>
-                <dd>Bogor, Indonesia</dd>
-              </div>
-            </dl>
           </div>
 
-          <div className={styles.mediaColumn} data-hero="portrait">
-            <div className={styles.portraitCard}>
-              <div className={styles.portraitFrame}>
-                <div ref={portraitImgRef} className={styles.portraitParallax}>
-                  <Image
-                    src={profile.photo}
-                    alt={profile.fullName}
-                    fill
-                    sizes="(max-width: 900px) 90vw, 420px"
-                    priority
-                    className={styles.portraitImage}
-                  />
-                </div>
-              </div>
-              <div className={styles.portraitFooter}>
-                <span className={styles.portraitName}>{profile.fullName}</span>
-                <span className={styles.portraitCoord}>BOGOR · ID</span>
-              </div>
-            </div>
+          <div className={styles.vectorBox} data-hero="box">
+            <span className={`${styles.handle} ${styles.handleTL}`} aria-hidden="true" />
+            <span className={`${styles.handle} ${styles.handleTR}`} aria-hidden="true" />
+            <span className={`${styles.handle} ${styles.handleBL}`} aria-hidden="true" />
+            <span className={`${styles.handle} ${styles.handleBR}`} aria-hidden="true" />
+            <span className={styles.boxDim} aria-hidden="true">
+              1120 × AUTO
+            </span>
+
+            <h1 ref={nameRef} className={`pixelTitle ${styles.displayName}`}>
+              {profile.displayName}
+            </h1>
+          </div>
+
+          <div className={styles.metaCluster} data-hero="tail">
+            <span className={`${styles.highlighterTag} ${styles.tagActive}`}>
+              {profile.roleLeft}
+            </span>
+
+            <p className={styles.statusLine}>
+              <span className={styles.statusDot} aria-hidden="true" />
+              {profile.statusLine}
+            </p>
+
+            <span className={`${styles.highlighterTag} ${styles.tagMint}`}>
+              {profile.locationRight}
+            </span>
+          </div>
+
+          <p className={styles.valueProp} data-hero="tail">
+            <span>
+              {profile.valuePropLine1}{' '}
+              <svg className={styles.inlineSticker} width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <circle cx="14" cy="14" r="12" fill="#65C99F" stroke="#191512" strokeWidth="1.6" />
+                <circle cx="14" cy="14" r="7" fill="#F5F5F3" stroke="#191512" strokeWidth="1.4" />
+                <circle cx="14" cy="14" r="2.8" fill="#191512" />
+              </svg>
+            </span>
+            <br />
+            <span>
+              {profile.valuePropLine2}{' '}
+              <svg className={styles.inlineSticker} width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <path
+                  d="M14 2l2.6 7.4L24 9l-5.6 5.2L20.2 22 14 17.8 7.8 22l1.8-7.8L4 9l7.4.4L14 2Z"
+                  fill="#F5C2D5"
+                  stroke="#191512"
+                  strokeWidth="1.5"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </span>
+          </p>
+
+          <div className={styles.actions} data-hero="tail">
+            <a
+              ref={contactBtnRef}
+              href="#contact"
+              className={styles.btnPrimary}
+              onClick={scrollToContact}
+            >
+              <span className={styles.btnSquare} aria-hidden="true" />
+              CONTACT ME
+            </a>
+            <a href={profile.cvUrl} download className={styles.btnSecondary}>
+              DOWNLOAD CV
+            </a>
           </div>
         </div>
       </div>

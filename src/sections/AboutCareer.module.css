@@ -1,0 +1,523 @@
+.section {
+  padding: var(--section-padding);
+}
+
+.wavyDivider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 48px;
+  color: var(--ink-muted);
+}
+
+.dividerScript {
+  flex-shrink: 0;
+}
+
+.wavyLine {
+  width: 100%;
+  height: 18px;
+}
+
+/* Upper "What's Up" Desk Spread */
+.whatsUpSpread {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr) 230px;
+  gap: 36px;
+  align-items: start;
+  margin-bottom: 84px;
+}
+
+.polaroidLeft {
+  position: relative;
+  background: var(--paper-card);
+  border: 1.5px solid var(--line-ink);
+  padding: 10px 10px 16px;
+  box-shadow: var(--shadow-paper);
+  transform: rotate(-2.2deg);
+  transition: transform var(--transition-normal);
+}
+
+.polaroidLeft:hover {
+  transform: rotate(0deg) translateY(-2px);
+}
+
+.tapeTop,
+.tapeTopRight {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 72px;
+  height: 22px;
+  background: var(--tape-bg);
+  border: 1px solid var(--line-soft);
+  pointer-events: none;
+}
+
+.tapeTopRight {
+  transform: translateX(-50%) rotate(3deg);
+}
+
+.polaroidFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--paper-cream);
+  border: 1px solid var(--line-soft);
+}
+
+.polaroidImg {
+  object-fit: cover;
+  object-position: center top;
+}
+
+.polaroidCaption {
+  margin-top: 10px;
+  text-align: center;
+  font-family: var(--font-hand);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+/* Center Bio */
+.bioCenter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.whatsUpBox {
+  display: inline-block;
+  padding: 5px 18px;
+  border: 1.5px solid var(--line-ink);
+  background: var(--paper-card);
+  margin-bottom: 22px;
+}
+
+.whatsUpTitle {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.handLead {
+  font-family: var(--font-hand);
+  font-size: clamp(1.5rem, 2.5vw, 1.9rem);
+  line-height: 1.28;
+  font-weight: 600;
+  color: var(--ink);
+  max-width: 34ch;
+  margin-bottom: 16px;
+}
+
+.bodyCopy {
+  font-size: 0.95rem;
+  line-height: 1.72;
+  color: var(--ink-secondary);
+  max-width: 54ch;
+  margin-bottom: 28px;
+}
+
+.stickerGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 440px;
+}
+
+.stickerItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--paper-card);
+  border: 1.5px solid var(--line-ink);
+  text-align: left;
+}
+
+.stickerIcon {
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid var(--line-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #191512;
+  flex-shrink: 0;
+}
+
+.tone_marigold { background: var(--swatch-marigold); }
+.tone_mint { background: var(--swatch-mint); }
+.tone_blush { background: var(--swatch-blush); }
+.tone_cobalt { background: var(--swatch-cobalt); }
+
+.stickerLabel {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Right Index Card */
+.indexCardRight {
+  position: relative;
+  background: var(--postit-bg);
+  color: #191512;
+  border: 1.5px solid var(--line-ink);
+  padding: 24px 18px 18px;
+  box-shadow: var(--shadow-paper);
+  transform: rotate(2deg);
+  transition: transform var(--transition-normal);
+}
+
+.indexCardRight:hover {
+  transform: rotate(0deg) translateY(-2px);
+}
+
+.cardStamp {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #3B3632;
+  margin-bottom: 10px;
+}
+
+.eduSchool {
+  font-family: var(--font-sans);
+  font-size: 1.04rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #191512;
+  margin-bottom: 4px;
+}
+
+.eduProgram {
+  font-size: 0.88rem;
+  color: #3B3632;
+  margin-bottom: 16px;
+}
+
+.eduMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(25, 21, 18, 0.35);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #191512;
+}
+
+/* Career Ledger */
+.careerBlock {
+  margin-bottom: 52px;
+}
+
+.careerHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+.careerHeading {
+  font-size: clamp(2.1rem, 4.4vw, 3.3rem);
+  margin-top: 4px;
+}
+
+.linkedinBtn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1.5px solid var(--line-ink);
+  background: var(--paper-card);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.linkedinBtn:hover {
+  background: var(--highlighter);
+  color: var(--highlighter-ink);
+}
+
+.ledgerWrap {
+  position: relative;
+}
+
+.spineTrack {
+  position: absolute;
+  left: 220px;
+  top: 16px;
+  bottom: 16px;
+  width: 2px;
+  background: var(--line-soft);
+  pointer-events: none;
+}
+
+.spineFill {
+  width: 100%;
+  height: 100%;
+  background: var(--line-ink);
+  transform-origin: top center;
+  will-change: transform;
+}
+
+.ledgerList {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ledgerRow {
+  display: grid;
+  grid-template-columns: 206px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.ledgerDate {
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ledgerIndex {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.ledgerPeriod {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ledgerLoc {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.ledgerCard {
+  background: var(--paper-card);
+  border: 1.5px solid var(--line-ink);
+  padding: 22px 24px;
+  transition: transform var(--transition-fast);
+}
+
+.ledgerCard:hover {
+  transform: translateY(-2px);
+}
+
+.ledgerTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.ledgerRole {
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ledgerCompany {
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+.ledgerBadges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.typeTag,
+.currentTag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border: 1px solid var(--line-ink);
+}
+
+.typeIntern {
+  background: var(--highlighter);
+  color: var(--highlighter-ink);
+}
+
+.typeFreelance {
+  background: var(--swatch-cobalt);
+  color: #191512;
+}
+
+.currentTag {
+  background: var(--swatch-mint);
+  color: #191512;
+}
+
+.ledgerSummary {
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+  line-height: 1.65;
+  margin-bottom: 14px;
+  max-width: 64ch;
+}
+
+.skillRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.skillTag {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  padding: 3px 9px;
+  background: var(--paper-cream);
+  color: var(--ink);
+  border: 1px solid var(--line-soft);
+}
+
+/* Compact Stack Strip */
+.stackStrip {
+  background: var(--paper-card);
+  border: 1.5px solid var(--line-ink);
+  padding: 24px;
+}
+
+.stackHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px dashed var(--line-soft);
+}
+
+.stackTitle {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.stackCount {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.stackGroups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.stackGroupLabel {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-bottom: 10px;
+}
+
+.toolChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.toolChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border: 1px solid var(--line-ink);
+  background: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+@media (max-width: 1024px) {
+  .whatsUpSpread {
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .indexCardRight {
+    grid-column: span 2;
+    transform: rotate(0deg);
+    max-width: 420px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .stackGroups {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 780px) {
+  .whatsUpSpread {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .polaroidLeft {
+    width: 220px;
+    transform: rotate(-1.5deg);
+  }
+
+  .indexCardRight {
+    grid-column: span 1;
+  }
+
+  .spineTrack {
+    display: none;
+  }
+
+  .ledgerRow {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .ledgerDate {
+    padding-top: 4px;
+    flex-direction: row;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 520px) {
+  .stickerGrid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,7 +1,8 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { profile } from '@/data/portfolio';
+import Image from 'next/image';
+import { affiliations, profile } from '@/data/portfolio';
 import { gsap, useGSAP } from '@/lib/gsap';
 import styles from './Contact.module.css';
 
@@ -9,26 +10,25 @@ const FORMSPREE_ID = 'mjgjrayo';
 
 export default function Contact() {
   const sectionRef = useRef(null);
-  const submitBtnRef = useRef(null);
+  const submitRef = useRef(null);
 
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    subject: '',
     message: '',
   });
   const [isLoading, setIsLoading] = useState(false);
   const [status, setStatus] = useState({ type: '', message: '' });
 
   useGSAP(
-    (context, contextSafe) => {
+    () => {
       const mm = gsap.matchMedia();
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.from('[data-contact="col"]', {
-          y: 26,
+        gsap.from('[data-contact="reveal"]', {
+          y: 24,
           autoAlpha: 0,
-          duration: 0.68,
-          stagger: 0.12,
+          duration: 0.65,
+          stagger: 0.1,
           ease: 'power3.out',
           clearProps: 'transform,opacity,visibility',
           scrollTrigger: {
@@ -37,34 +37,6 @@ export default function Contact() {
             once: true,
           },
         });
-
-        const btn = submitBtnRef.current;
-        if (btn) {
-          const xTo = gsap.quickTo(btn, 'x', { duration: 0.3, ease: 'power3.out' });
-          const yTo = gsap.quickTo(btn, 'y', { duration: 0.3, ease: 'power3.out' });
-
-          const onMove = contextSafe((e) => {
-            if (btn.disabled) return;
-            const rect = btn.getBoundingClientRect();
-            const relX = (e.clientX - rect.left - rect.width / 2) / (rect.width / 2);
-            const relY = (e.clientY - rect.top - rect.height / 2) / (rect.height / 2);
-            xTo(gsap.utils.clamp(-4, 4, relX * 4));
-            yTo(gsap.utils.clamp(-4, 4, relY * 4));
-          });
-
-          const onLeave = contextSafe(() => {
-            xTo(0);
-            yTo(0);
-          });
-
-          btn.addEventListener('mousemove', onMove);
-          btn.addEventListener('mouseleave', onLeave);
-
-          return () => {
-            btn.removeEventListener('mousemove', onMove);
-            btn.removeEventListener('mouseleave', onLeave);
-          };
-        }
       });
     },
     { scope: sectionRef }
@@ -92,19 +64,19 @@ export default function Contact() {
       if (response.ok) {
         setStatus({
           type: 'success',
-          message: 'Message sent. Thank you—I will get back to you shortly.',
+          message: 'Note sent. Thank you, I will reply soon.',
         });
-        setFormData({ name: '', email: '', subject: '', message: '' });
+        setFormData({ name: '', email: '', message: '' });
       } else {
         setStatus({
           type: 'error',
-          message: 'Could not send message right now. Please email me directly.',
+          message: 'Could not send your note right now. Please email ikbaarrizky@gmail.com directly.',
         });
       }
     } catch {
       setStatus({
         type: 'error',
-        message: 'Network error. Please try again or email me directly.',
+        message: 'Network error. Please try again or email ikbaarrizky@gmail.com directly.',
       });
     } finally {
       setIsLoading(false);
@@ -114,73 +86,79 @@ export default function Contact() {
   return (
     <section id="contact" ref={sectionRef} className={styles.section}>
       <div className="container">
-        <div className={styles.grid}>
-          <div className={styles.infoCol} data-contact="col">
-            <span className="sectionEyebrow">05 / Contact</span>
-            <h2 className="sectionHeading">Let&apos;s build something clear and useful.</h2>
-            <p className="sectionLead">
-              Open to software engineering internships, front-end AI projects, freelance web builds, or speaking invitations.
-            </p>
+        {/* Real Affiliations Tape Strip */}
+        <div className={styles.affiliationsBlock} data-contact="reveal">
+          <p className={`scriptNote ${styles.affScript}`}>affiliated &amp; worked with</p>
+          <ul className={styles.affList}>
+            {affiliations.map((item) => (
+              <li key={item.name} className={`${styles.affTape} ${styles[`tone_${item.tone}`]}`}>
+                {item.name}
+              </li>
+            ))}
+          </ul>
+        </div>
 
-            <div className={styles.channels}>
-              <a href={`mailto:${profile.email}`} className={styles.channelCard}>
-                <span className={styles.channelLabel}>Email</span>
-                <span className={styles.channelValue}>{profile.email}</span>
-              </a>
-              <a href="tel:+6282114352721" className={styles.channelCard}>
-                <span className={styles.channelLabel}>Phone / WhatsApp</span>
-                <span className={styles.channelValue}>{profile.phone}</span>
-              </a>
-            </div>
-
-            <div className={styles.socialRow}>
-              {profile.socials.map((social) => (
-                <a
-                  key={social.name}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.socialPill}
-                >
-                  {social.name}
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M7 17L17 7M7 7h10v10" />
-                  </svg>
-                </a>
-              ))}
-            </div>
+        {/* Contact Vector Box */}
+        <div className={styles.contactHeader} data-contact="reveal">
+          <p className="scriptNote">say hi</p>
+          <div className={styles.vectorBox}>
+            <span className={`${styles.handle} ${styles.handleTL}`} aria-hidden="true" />
+            <span className={`${styles.handle} ${styles.handleTR}`} aria-hidden="true" />
+            <span className={`${styles.handle} ${styles.handleBL}`} aria-hidden="true" />
+            <span className={`${styles.handle} ${styles.handleBR}`} aria-hidden="true" />
+            <h2 className={`pixelTitle ${styles.contactTitle}`}>CONTACT</h2>
           </div>
+        </div>
 
-          <div className={styles.formCard} data-contact="col">
+        {/* Yellow Post-it Note flanked by Polaroids */}
+        <div className={styles.deskSpread}>
+          <figure className={styles.sidePolaroidLeft} data-contact="reveal">
+            <span className={styles.sideTape} aria-hidden="true" />
+            <div className={styles.sidePhoto}>
+              <Image
+                src="/china1.jpg"
+                alt="Guangdong student exchange moment"
+                fill
+                sizes="190px"
+                className={styles.sideImg}
+              />
+            </div>
+            <figcaption className={styles.sideCaption}>guangdong &apos;25</figcaption>
+          </figure>
+
+          <div className={styles.postitCard} data-contact="reveal">
+            <span className={styles.postitTape} aria-hidden="true" />
+            <p className={styles.postitPrompt}>WRITE A QUICK NOTE</p>
+
             <form onSubmit={handleSubmit} className={styles.form}>
               <div className={styles.fieldRow}>
                 <div className={styles.field}>
-                  <label htmlFor="contact-name" className={styles.label}>
-                    Name
+                  <label htmlFor="note-name" className={styles.label}>
+                    Your Name
                   </label>
                   <input
-                    id="contact-name"
+                    id="note-name"
                     type="text"
                     name="name"
                     value={formData.name}
                     onChange={handleChange}
-                    placeholder="Your name"
+                    placeholder="Your Name"
                     className={styles.input}
                     required
                   />
                 </div>
 
                 <div className={styles.field}>
-                  <label htmlFor="contact-email" className={styles.label}>
+                  <label htmlFor="note-email" className={styles.label}>
                     Email
                   </label>
                   <input
-                    id="contact-email"
+                    id="note-email"
                     type="email"
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
-                    placeholder="you@company.com"
+                    placeholder="email@example.com"
                     className={styles.input}
                     required
                   />
@@ -188,49 +166,34 @@ export default function Contact() {
               </div>
 
               <div className={styles.field}>
-                <label htmlFor="contact-subject" className={styles.label}>
-                  Subject
-                </label>
-                <input
-                  id="contact-subject"
-                  type="text"
-                  name="subject"
-                  value={formData.subject}
-                  onChange={handleChange}
-                  placeholder="Project collaboration or role inquiry"
-                  className={styles.input}
-                />
-              </div>
-
-              <div className={styles.field}>
-                <label htmlFor="contact-message" className={styles.label}>
+                <label htmlFor="note-message" className={styles.label}>
                   Message
                 </label>
                 <textarea
-                  id="contact-message"
+                  id="note-message"
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
-                  placeholder="Share a brief overview of your project, timeline, or role..."
+                  placeholder="Drop your message here..."
                   className={styles.textarea}
-                  rows={5}
+                  rows={4}
                   required
                 />
               </div>
 
               <button
-                ref={submitBtnRef}
+                ref={submitRef}
                 type="submit"
-                className={styles.submitBtn}
+                className={styles.sendBtn}
                 disabled={isLoading}
               >
-                {isLoading ? 'Sending message...' : 'Send Message'}
+                {isLoading ? 'SENDING NOTE...' : 'SEND IT!'}
               </button>
 
               {status.message && (
                 <p
                   role="status"
-                  className={`${styles.status} ${
+                  className={`${styles.statusBox} ${
                     status.type === 'success' ? styles.statusSuccess : styles.statusError
                   }`}
                 >
@@ -238,6 +201,41 @@ export default function Contact() {
                 </p>
               )}
             </form>
+          </div>
+
+          <figure className={styles.sidePolaroidRight} data-contact="reveal">
+            <span className={styles.sideTape} aria-hidden="true" />
+            <div className={styles.sidePhoto}>
+              <Image
+                src="/gy3.1.JPG"
+                alt="Sahabat Berbagi charity gathering"
+                fill
+                sizes="190px"
+                className={styles.sideImg}
+              />
+            </div>
+            <figcaption className={styles.sideCaption}>bogor crew</figcaption>
+          </figure>
+        </div>
+
+        {/* Direct Links */}
+        <div className={styles.directRow} data-contact="reveal">
+          <p className={styles.directNote}>↳ Open to internship roles and freelance web builds</p>
+          <a href={`mailto:${profile.email}`} className={styles.emailLink}>
+            {profile.email}
+          </a>
+          <div className={styles.socialTiles}>
+            {profile.socials.map((social) => (
+              <a
+                key={social.name}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.socialTile}
+              >
+                {social.name} ↗
+              </a>
+            ))}
           </div>
         </div>
       </div>

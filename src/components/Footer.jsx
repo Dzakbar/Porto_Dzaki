@@ -5,59 +5,44 @@ export default function Footer() {
   return (
     <footer className={styles.footer}>
       <div className="container">
-        <div className={styles.top}>
-          <div className={styles.brandCol}>
-            <div className={styles.brandRow}>
-              <span className={styles.brandMark}>{profile.initials}</span>
-              <span className={styles.brandName}>{profile.fullName}</span>
-            </div>
-            <p className={styles.tagline}>
-              Software Engineer · Front-End AI Engineer · Software Engineering at IPB University.
-            </p>
-          </div>
+        <div className={styles.signOff}>
+          <svg
+            className={styles.smiley}
+            width="64"
+            height="64"
+            viewBox="0 0 64 64"
+            fill="none"
+            aria-hidden="true"
+          >
+            <circle cx="32" cy="32" r="29" fill="#EDC34B" stroke="#191512" strokeWidth="2.4" />
+            <circle cx="22" cy="25" r="3" fill="#191512" />
+            <circle cx="42" cy="25" r="3" fill="#191512" />
+            <path
+              d="M19 37 C 23 46, 41 46, 45 37"
+              stroke="#191512"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+            />
+          </svg>
 
-          <div className={styles.col}>
-            <h3 className={styles.colTitle}>Navigation</h3>
-            <ul className={styles.linkList}>
-              {navLinks.map((link) => (
-                <li key={link.name}>
-                  <a href={link.href} className={styles.link}>
-                    {link.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className={styles.col}>
-            <h3 className={styles.colTitle}>Connect</h3>
-            <ul className={styles.linkList}>
-              {profile.socials.map((social) => (
-                <li key={social.name}>
-                  <a
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.link}
-                  >
-                    {social.name}
-                  </a>
-                </li>
-              ))}
-              <li>
-                <a href={`mailto:${profile.email}`} className={styles.link}>
-                  Email
-                </a>
-              </li>
-            </ul>
-          </div>
+          <h2 className={`pixelTitle ${styles.ctaHeading}`}>LET&apos;S TALK</h2>
+          <p className={`scriptNote ${styles.ctaCopy}`}>
+            Got a project, an internship role, or just want to say hi? Send a note above. I read every message.
+          </p>
         </div>
 
-        <div className={styles.bottom}>
+        <div className={styles.bottomBar}>
           <p className={styles.meta}>
-            © {new Date().getFullYear()} {profile.fullName}. All rights reserved.
+            © {new Date().getFullYear()} {profile.fullName} · Bogor, Indonesia
           </p>
-          <p className={styles.meta}>Bogor, Indonesia · Built with Next.js &amp; GSAP</p>
+
+          <nav className={styles.footerNav} aria-label="Footer navigation">
+            {navLinks.map((link) => (
+              <a key={link.id} href={link.href} className={styles.footerLink}>
+                {link.name}
+              </a>
+            ))}
+          </nav>
         </div>
       </div>
     </footer>

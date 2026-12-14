@@ -1,6 +1,6 @@
 .section {
   padding: var(--section-padding);
-  border-bottom: 1px solid var(--border);
+  border-top: 1.5px solid var(--line-soft);
 }
 
 .headerRow {
@@ -8,204 +8,161 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 24px;
-  margin-bottom: 40px;
   flex-wrap: wrap;
+  margin-bottom: 40px;
 }
 
-.tabGroup {
-  display: inline-flex;
-  padding: 4px;
-  border-radius: var(--radius-full);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-sm);
+.heading {
+  font-size: clamp(2.3rem, 5vw, 3.7rem);
+  margin-top: 4px;
 }
 
-.tabBtn {
-  position: relative;
-  padding: 10px 18px;
-  border-radius: var(--radius-full);
-  font-size: 0.86rem;
-  font-weight: 600;
+.subtitle {
+  margin-top: 8px;
+  font-size: 0.92rem;
   color: var(--ink-muted);
-  transition: color var(--transition-fast);
+  max-width: 54ch;
 }
 
-.tabBtn:hover {
-  color: var(--ink);
-}
-
-.tabBtnActive {
-  color: var(--btn-primary-ink);
-}
-
-.tabBtnActive:hover {
-  color: var(--btn-primary-ink);
-}
-
-.tabActiveBg {
-  position: absolute;
-  inset: 0;
-  border-radius: var(--radius-full);
-  background: var(--btn-primary-bg);
-  z-index: 0;
-}
-
-.tabLabel {
-  position: relative;
-  z-index: 1;
-}
-
-/* Interactive Story Stage */
-.storyStage {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: 32px;
-  align-items: stretch;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-xl);
-  padding: 32px;
-  box-shadow: var(--shadow-sm);
-  margin-bottom: 20px;
-}
-
-.storyCopy {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.storyMeta {
+.controls {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
-  margin-bottom: 18px;
 }
 
-.badge {
+.filterGroup {
+  display: inline-flex;
+  border: 1.5px solid var(--line-ink);
+  background: var(--paper-card);
+  flex-wrap: wrap;
+}
+
+.controlBtn {
+  min-height: 40px;
+  padding: 0 14px;
   font-family: var(--font-mono);
   font-size: 0.74rem;
   font-weight: 600;
-  padding: 5px 11px;
-  border-radius: var(--radius-full);
-  background: var(--accent-soft);
-  color: var(--accent-strong);
-  border: 1px solid var(--accent-border);
+  color: var(--ink);
+  border-right: 1px solid var(--line-soft);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
-.metaText {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--ink-muted);
+.controlBtn:last-child {
+  border-right: none;
 }
 
-.storyTitle {
-  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
-  font-weight: 700;
-  line-height: 1.24;
-  margin-bottom: 14px;
+.controlBtn:hover {
+  background: var(--paper-cream);
 }
 
-.storyDesc {
-  font-size: 0.94rem;
-  color: var(--ink-secondary);
-  line-height: 1.7;
-  margin-bottom: 22px;
+.controlBtnActive {
+  background: var(--highlighter);
+  color: var(--highlighter-ink);
 }
 
-.highlights {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-bottom: 24px;
-}
-
-.highlightItem {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  font-size: 0.89rem;
-  color: var(--ink-muted);
-  line-height: 1.55;
-}
-
-.bullet {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-  margin-top: 8px;
-  flex-shrink: 0;
-}
-
-.tagRow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.tag {
+.resetBtn {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1.5px solid var(--line-ink);
+  background: var(--paper-card);
   font-family: var(--font-mono);
   font-size: 0.74rem;
-  padding: 5px 10px;
-  border-radius: var(--radius-sm);
-  background: var(--surface-card);
-  border: 1px solid var(--border);
-  color: var(--ink-secondary);
+  font-weight: 700;
+  color: var(--ink);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
-/* Bento Photo Grid */
-.photoGrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: 260px 140px;
-  gap: 12px;
+.resetBtn:hover {
+  background: var(--btn-bg);
+  color: var(--btn-ink);
 }
 
-.photoTile {
+/* Polaroid Collage Board */
+.polaroidBoard {
   position: relative;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  border: 1px solid var(--border);
-  background: var(--surface-subtle);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  padding: 28px 16px;
+  border: 1.5px dashed var(--line-soft);
+  margin-bottom: 32px;
 }
 
-.photoTileLead {
-  grid-column: span 3;
+.polaroidCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  background: var(--paper-card);
+  border: 1.5px solid var(--line-ink);
+  padding: 10px 10px 14px;
+  box-shadow: var(--shadow-paper);
+  transform: rotate(var(--tilt, 0deg));
+  transition: box-shadow var(--transition-fast);
+}
+
+.polaroidCard:hover {
+  z-index: 20;
+}
+
+.tapeTag {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.5deg);
+  padding: 2px 10px;
+  border: 1px solid #191512;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #191512;
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.tape_marigold { background: var(--swatch-marigold); }
+.tape_mint { background: var(--swatch-mint); }
+.tape_cobalt { background: var(--swatch-cobalt); }
+.tape_blush { background: var(--swatch-blush); }
+
+.photoBox {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--paper-cream);
+  border: 1px solid var(--line-soft);
 }
 
 .photoImg {
   object-fit: cover;
-  transition: transform 420ms var(--ease-out);
+  pointer-events: none;
 }
 
-.photoTile:hover .photoImg {
-  transform: scale(1.03);
+.caption {
+  margin-top: 10px;
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
 }
 
-/* Other Leadership Strip */
-.creditsStrip {
+/* Leadership Index Strip */
+.notesGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: 18px;
 }
 
-.creditCard {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 22px 24px;
-  transition: transform var(--transition-normal), border-color var(--transition-normal);
+.noteCard {
+  background: var(--paper-card);
+  border: 1.5px solid var(--line-ink);
+  padding: 20px 22px;
 }
 
-.creditCard:hover {
-  transform: translateY(-2px);
-  border-color: var(--border-strong);
-}
-
-.creditTop {
+.noteTop {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -213,30 +170,36 @@
   margin-bottom: 4px;
 }
 
-.creditOrg {
+.noteOrg {
   font-size: 1rem;
   font-weight: 700;
   color: var(--ink);
 }
 
-.creditPeriod {
+.notePeriod {
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.74rem;
+  font-weight: 600;
   color: var(--ink-muted);
   white-space: nowrap;
 }
 
-.creditRole {
-  font-size: 0.86rem;
-  font-weight: 600;
-  color: var(--accent);
-  margin-bottom: 8px;
+.noteRole {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink);
+  display: inline-block;
+  padding: 2px 7px;
+  background: var(--highlighter);
+  color: var(--highlighter-ink);
+  margin-bottom: 10px;
 }
 
-.creditDetail {
-  font-size: 0.88rem;
-  color: var(--ink-muted);
-  line-height: 1.55;
+.noteDetail {
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+  line-height: 1.6;
 }
 
 /* Lightbox */
@@ -244,71 +207,104 @@
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background: rgba(9, 11, 16, 0.82);
-  backdrop-filter: blur(8px);
+  background: rgba(20, 19, 17, 0.8);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: 20px;
 }
 
-.lightboxInner {
-  position: relative;
-  width: min(960px, 92vw);
-  height: min(680px, 82vh);
+.lightboxPanel {
+  width: 100%;
+  max-width: 760px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--paper);
+  border: 2px solid var(--line-ink);
+  box-shadow: var(--shadow-overlay);
+}
+
+.lightboxBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  min-height: 46px;
+  border-bottom: 1.5px solid var(--line-ink);
+}
+
+.lightboxMeta {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-muted);
 }
 
 .lightboxClose {
-  position: absolute;
-  top: -14px;
-  right: -14px;
-  z-index: 10;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-full);
-  background: var(--surface-card);
-  border: 1px solid var(--border-strong);
+  min-height: 40px;
+  padding: 0 12px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
   color: var(--ink);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
 }
 
-.lightboxFrame {
+.lightboxClose:hover {
+  background: var(--highlighter);
+  color: var(--highlighter-ink);
+}
+
+.lightboxMedia {
   position: relative;
   width: 100%;
-  height: 100%;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  background: #090B10;
+  aspect-ratio: 16 / 10;
+  background: #141311;
+  border-bottom: 1.5px solid var(--line-ink);
 }
 
 .lightboxImg {
   object-fit: contain;
 }
 
-@media (max-width: 960px) {
-  .storyStage {
-    grid-template-columns: 1fr;
-    padding: 24px;
-  }
+.lightboxBody {
+  padding: 24px;
+}
 
-  .photoGrid {
-    grid-template-rows: 240px 120px;
+.lightboxTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.lightboxStory {
+  font-size: 0.94rem;
+  color: var(--ink-secondary);
+  line-height: 1.68;
+}
+
+@media (max-width: 1024px) {
+  .polaroidBoard {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 680px) {
-  .creditsStrip {
+  .resetBtn {
+    display: none;
+  }
+
+  .polaroidBoard {
     grid-template-columns: 1fr;
+    padding: 18px 12px;
+    gap: 22px;
   }
 
-  .photoGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: 200px 140px 140px;
+  .polaroidCard {
+    transform: rotate(0deg);
   }
 
-  .photoTileLead {
-    grid-column: span 2;
+  .notesGrid {
+    grid-template-columns: 1fr;
   }
 }
