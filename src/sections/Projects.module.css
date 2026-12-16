@@ -427,6 +427,30 @@
   color: var(--ink);
 }
 
+.sheetLinkBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1.5px solid var(--line-ink);
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.sheetLinkBtn:hover {
+  transform: translateY(-2px);
+  background: var(--highlighter);
+  color: var(--highlighter-ink);
+}
+
 .swatchMetaGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -462,7 +486,7 @@
 .sheetHeroShot {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 10;
   border: 1.5px solid var(--line-ink);
   background: var(--paper-card);
   margin-bottom: 30px;
@@ -471,7 +495,7 @@
 
 .sheetHeroImg {
   object-fit: cover;
-  object-position: center top;
+  object-position: center;
 }
 
 .sheetNarrative,

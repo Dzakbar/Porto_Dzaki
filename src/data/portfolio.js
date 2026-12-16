@@ -3,22 +3,22 @@ export const profile = {
   displayName: 'DZAKI IKBAAR',
   fullName: 'Dzaki Ikbaar Fadhilah Rizky',
   initials: 'DI',
-  heroNoteLeft: 'BUILD WEB & AI',
+  heroNoteLeft: 'SYSTEMS, DATA & AI',
   heroNoteRight: 'CARE ABOUT CRAFT',
-  roleLeft: 'Software & Front-End AI',
+  roleLeft: 'Software, Data & QA',
   locationRight: 'Bogor, ID',
   statusLine: 'OPEN TO INTERNSHIP & FREELANCE WORK',
-  valuePropLine1: 'I build web interfaces and AI tools',
-  valuePropLine2: 'that stay fast and clear to use.',
+  valuePropLine1: 'I build web systems, data pipelines,',
+  valuePropLine2: 'and AI interfaces that stay clear to use.',
   aboutLead:
-    'I am a Software Engineering student at IPB University who enjoys turning messy workflows into clean web products, dashboards, and practical AI interfaces.',
+    'I am an Applied Software Engineering student at IPB University who turns complex workflows into structured web systems, analytical pipelines, and clean AI interfaces.',
   aboutBody:
-    'Right now I split my time between software infrastructure at PT Kuantum Solusi Teknologi, front-end AI engineering at FlyRank AI, and client web builds. Outside the editor, I analyze datasets with Python and Power BI, join student exchange programs, and host campus events as an MC.',
+    'My work spans system analysis, relational database validation, QA/UAT, and technical documentation at PT Kuantum Solusi Teknologi, front-end AI engineering at FlyRank AI, and Python/QGIS client builds at Bilcode Technology. Outside the editor, I build Power BI dashboards, join international exchanges, and host campus events as an MC.',
   education: {
     institution: 'Vocational School, IPB University',
-    program: 'Software Engineering',
+    program: 'Software Engineering (D4)',
     period: '2023 - Present',
-    gpa: '3.18 / 4.00',
+    highlight: "Guangdong Exchange '25 (90+)",
   },
   email: 'ikbaarrizky@gmail.com',
   phone: '+62 821-1435-2721',
@@ -51,39 +51,43 @@ export const navLinks = [
 ];
 
 export const skillStickers = [
+  { label: 'System Analysis & QA', tone: 'cobalt', icon: 'layers' },
   { label: 'Front-End & AI', tone: 'marigold', icon: 'code' },
-  { label: 'Web Architecture', tone: 'mint', icon: 'layers' },
-  { label: 'Data & Power BI', tone: 'blush', icon: 'chart' },
-  { label: 'UI & Motion', tone: 'cobalt', icon: 'cursor' },
+  { label: 'Data, ML & Power BI', tone: 'blush', icon: 'chart' },
+  { label: 'GIS & Tech Docs', tone: 'mint', icon: 'cursor' },
 ];
 
 export const toolGroups = [
   {
-    label: 'Frontend & Web',
+    label: 'Data, BI & GIS',
+    items: [
+      { name: 'Power BI', id: 'powerbi' },
+      { name: 'Python', id: 'python' },
+      { name: 'Pandas', id: 'pandas' },
+      { name: 'Scikit-learn', id: 'scikitlearn' },
+      { name: 'PostgreSQL', id: 'postgresql' },
+      { name: 'QGIS', id: 'qgis' },
+    ],
+  },
+  {
+    label: 'Web, AI & Backend',
     items: [
       { name: 'Next.js', id: 'nextjs' },
       { name: 'React', id: 'react' },
-      { name: 'JavaScript', id: 'javascript' },
+      { name: 'TypeScript', id: 'typescript' },
+      { name: 'Express.js', id: 'express' },
+      { name: 'Laravel', id: 'laravel' },
       { name: 'Tailwind CSS', id: 'tailwind' },
-      { name: 'Bootstrap', id: 'bootstrap' },
+      { name: 'Docker', id: 'docker' },
     ],
   },
   {
-    label: 'Data & Analytics',
+    label: 'QA & Documentation',
     items: [
-      { name: 'Python', id: 'python' },
-      { name: 'Pandas', id: 'pandas' },
-      { name: 'NumPy', id: 'numpy' },
-      { name: 'Matplotlib', id: 'matplotlib' },
-      { name: 'SQL', id: 'sql' },
-    ],
-  },
-  {
-    label: 'Design & Ecosystem',
-    items: [
+      { name: 'Playwright', id: 'playwright' },
+      { name: 'Vitest', id: 'vitest' },
+      { name: 'GitLab', id: 'gitlab' },
       { name: 'Figma', id: 'figma' },
-      { name: 'Unity', id: 'unity' },
-      { name: 'GitHub', id: 'github' },
     ],
   },
 ];
@@ -92,15 +96,15 @@ export const career = [
   {
     id: 'kuantum',
     company: 'PT Kuantum Solusi Teknologi',
-    role: 'Software Engineer',
+    role: 'Software Engineering Intern (System Analysis, QA & Tech Docs)',
     type: 'Internship',
-    period: 'Jul 2026 - Present',
-    location: 'Kota Bogor, West Java',
+    period: 'Jul 2026 - Dec 2026',
+    location: 'Jakarta Selatan',
     workMode: 'On-site',
     summary:
-      'Build and maintain software infrastructure and front-end web systems with the on-site engineering team.',
-    skills: ['Software Infrastructure', 'Front-End Development', 'Web Systems'],
-    current: true,
+      'Analyzed SIAKAD academic workflows and PostgreSQL/MinIO schemas, executed functional & UAT testing across 5 enterprise apps for BUMN/government/military clients, standardized 20 of 26 TNI AD FSDs, facilitated 2 BIMTEK sessions, and managed PT JIEP CCTV master data.',
+    skills: ['System Analysis', 'QA & UAT', 'PostgreSQL', 'FSD / Technical Writing'],
+    current: false,
   },
   {
     id: 'flyrank',
@@ -111,8 +115,8 @@ export const career = [
     location: 'Bogor, West Java',
     workMode: 'Remote',
     summary:
-      'Develop responsive React and Next.js interfaces for AI workflow products with a remote engineering team.',
-    skills: ['Front-End AI Engineering', 'React / Next.js', 'AI Workflow UI'],
+      'Enhance production web interfaces through case-based UI/UX problem solving, combining AI-assisted engineering workflows with React, Next.js, and Tailwind CSS best practices.',
+    skills: ['Front-End AI Engineering', 'React / Next.js', 'AI-Assisted UI'],
     current: true,
   },
   {
@@ -124,119 +128,128 @@ export const career = [
     location: 'Bogor, West Java',
     workMode: 'Remote',
     summary:
-      'Delivered client web applications remotely, handling UI implementation and backend API integration.',
-    skills: ['Software Engineering', 'Client Delivery', 'API Integration'],
+      'Delivered end-to-end Python machine learning regression pipelines, QGIS 3.44 spatial mapping, a Photo Booth mobile app, Express.js + SQLite JWT REST APIs, and MySQL + Docker integrations.',
+    skills: ['Python & ML', 'QGIS Mapping', 'REST APIs & Mobile'],
     current: false,
   },
 ];
 
-export const projectCategories = ['All', 'Web & Systems', 'Mobile & AR', 'UI/UX'];
+export const projectCategories = ['All', 'Systems & QA', 'Data & ML', 'Web & Systems'];
 
 export const projects = [
   {
-    id: 'mjp',
+    id: 'siakad-ais',
     code: 'PROJECT 01',
     folderTheme: 'cobalt',
+    title: 'SIAKAD Academic System (AIS)',
+    subtitle: 'Thesis-to-graduation workflow analysis, DB validation & QA',
+    category: 'Systems & QA',
+    year: '2026',
+    role: 'System Analyst & QA Intern',
+    affiliation: 'PT Kuantum Solusi Teknologi',
+    url: 'https://kuantumsolusi.com/produk/ais/',
+    urlLabel: 'VIEW PRODUCT AT KUANTUM SOLUSI',
+    summary:
+      'End-to-end business process analysis, PostgreSQL/MinIO schema validation, 4+ role RBAC governance, and automated Playwright E2E testing for Kuantum Academic Information System.',
+    description:
+      'At PT Kuantum Solusi Teknologi, I analyzed the complete 6-stage thesis-to-graduation academic lifecycle inside Kuantum Academic Information System (AIS / SIAKAD), spanning eligibility, title/advisor assignment, supervision, seminars, final defense, graduation audit, QR-verified graduation letters, and alumni tracking. I translated institutional rules into structured system specifications, validated PostgreSQL relational schemas, MinIO object storage flows, and multi-tier RBAC across 4+ user roles, and verified full-stack reliability with Playwright, Vitest, Docker Compose, and GitLab handover documentation.',
+    outcomes: [
+      { label: '6-Stage Flow', detail: 'Thesis eligibility through graduation audit, QR SKL & alumni', tone: 'cobalt' },
+      { label: 'DB & RBAC', detail: 'Validated PostgreSQL schemas, MinIO flows & 4+ user roles', tone: 'marigold' },
+      { label: 'Automated QA', detail: 'Playwright E2E, Vitest checks & GitLab handover docs', tone: 'mint' },
+    ],
+    techStack: ['PostgreSQL', 'MinIO', 'RBAC', 'Playwright', 'Vitest', 'Docker', 'GitLab'],
+    image: '/projects/siakad-ais.png',
+  },
+  {
+    id: 'enterprise-qa-fsd',
+    code: 'PROJECT 02',
+    folderTheme: 'charcoal',
+    title: 'Enterprise QA, UAT & FSD',
+    subtitle: 'Affiliated BUMN, government & military delivery',
+    category: 'Systems & QA',
+    year: '2026',
+    role: 'QA, Technical Writer & BIMTEK Facilitator',
+    affiliation: 'PT Kuantum Solusi Teknologi (Affiliated)',
+    url: 'https://kuantumsolusi.com/',
+    urlLabel: 'VISIT KUANTUM SOLUSI TEKNOLOGI',
+    summary:
+      'Functional testing, UAT, 26-document FSD auditing, technical tender documentation, and on-site BIMTEK workshops across 5 national BUMN, government, and military applications.',
+    description:
+      'Working on enterprise engagements affiliated with PT Kuantum Solusi Teknologi, I executed functional testing and User Acceptance Testing (UAT) across 5 institutional applications for Jasa Marga (JMLI & JM Click), ASDP Indonesia Ferry, TNI AD (MATArantai), and Dinas SDA DKI Jakarta. I audited 26 Functional Specification Documents (FSD) and standardized 20 FSDs with PlantUML Use Case and ERD diagrams for TNI AD, authored 5 end-to-end User Guides plus Jasa Marga UAT scripts, supported 5 institutional tender bids, facilitated 2 on-site BIMTEK workshops, and structured PT JIEP CCTV & Speaker master data.',
+    outcomes: [
+      { label: '5 Enterprise Apps', detail: 'Functional QA & UAT for Jasa Marga, ASDP, TNI AD & SDA DKI', tone: 'cobalt' },
+      { label: '20 / 26 FSDs', detail: 'Audited & standardized specs with PlantUML Use Case & ERD', tone: 'marigold' },
+      { label: '5 Guides + 2 BIMTEK', detail: 'User Guides, UAT scripts, 5 tender bids & client training', tone: 'mint' },
+    ],
+    techStack: ['Functional QA', 'UAT Scripts', 'FSD / SRS', 'PlantUML', 'Technical Writing', 'BIMTEK'],
+    image: '/projects/enterprise-qa-fsd.png',
+  },
+  {
+    id: 'ecommerce-ml-gradio',
+    code: 'PROJECT 03',
+    folderTheme: 'marigold',
+    title: 'E-Commerce ML Regression & Gradio',
+    subtitle: '4-model Python pipeline deployed to Hugging Face',
+    category: 'Data & ML',
+    year: '2026',
+    role: 'ML & Data Engineer (Freelance)',
+    affiliation: 'Bilcode Technology',
+    summary:
+      'End-to-end Python regression pipeline with anti-leakage preprocessing, 4-model benchmarking, 5-fold cross-validation tuning, and interactive Gradio deployment.',
+    description:
+      'Built an end-to-end machine learning workflow in Python (Scikit-learn, Pandas, Google Colab) on e-commerce transaction data. Cleaned duplicates, returns, invalid prices, and P99 outliers; engineered temporal and country features with chronological 80:20 splitting and train-only StandardScaler; benchmarked LinearRegression, DecisionTreeRegressor, RandomForestRegressor, and HistGradientBoostingRegressor across MAE, MSE, RMSE, and R2; tuned the top model via 5-fold RandomizedSearchCV; and packaged .joblib artifacts into a live Gradio web app for Hugging Face Spaces.',
+    outcomes: [
+      { label: '4 ML Models', detail: 'Linear Regression through HistGradientBoosting benchmarked', tone: 'marigold' },
+      { label: '5-Fold CV', detail: 'Hyperparameter tuning optimized on RMSE, MAE & R2', tone: 'cobalt' },
+      { label: 'Gradio Deploy', detail: 'Packaged .joblib artifacts & interactive Hugging Face UI', tone: 'mint' },
+    ],
+    techStack: ['Python', 'Scikit-learn', 'Pandas', 'Gradio', 'Hugging Face', 'Google Colab'],
+    image: '/projects/ml-regression-pipeline.png',
+  },
+  {
+    id: 'qgis-spatial-mapping',
+    code: 'PROJECT 04',
+    folderTheme: 'mint',
+    title: 'QGIS Spatial Interpolation Mapping',
+    subtitle: 'Geospatial soil pH & SOC modeling with PyQGIS',
+    category: 'Data & ML',
+    year: '2026',
+    role: 'Geospatial Data Analyst (Freelance)',
+    affiliation: 'Bilcode Technology',
+    summary:
+      'Compared 4 spatial interpolation methods in QGIS 3.44 and Python with automated PyQGIS scripts, a 7-sheet Excel RMSE workbook, and 300 DPI cartographic print layouts.',
+    description:
+      'Executed geospatial soil property interpolation (pH and Soil Organic Carbon) in QGIS 3.44 using projected UTM shapefiles, Smart-Map, and Python (scikit-learn, pandas, scipy). Modeled and compared Thiessen Polygons, Inverse Distance Weighting (IDW), and Ordinary Kriging with semivariogram diagnostics, automated layer loading and 5-class symbology via PyQGIS scripts, built a 7-sheet Excel RMSE validation workbook, and exported 300 DPI cartographic layouts.',
+    outcomes: [
+      { label: '4 GIS Methods', detail: 'Thiessen, IDW & Ordinary Kriging compared spatially', tone: 'mint' },
+      { label: '7-Sheet RMSE', detail: 'Formula-driven Excel workbook validating prediction error', tone: 'cobalt' },
+      { label: '300 DPI Maps', detail: 'PyQGIS automation & publication-ready print layouts', tone: 'blush' },
+    ],
+    techStack: ['QGIS 3.44', 'PyQGIS', 'Python', 'SciPy', 'Excel RMSE', 'Cartography'],
+    image: '/projects/qgis-interpolation.png',
+  },
+  {
+    id: 'mjp',
+    code: 'PROJECT 05',
+    folderTheme: 'cream',
     title: 'PT Mitra Jasa Power',
     subtitle: 'Company profile & logistics monitoring system',
     category: 'Web & Systems',
     year: '2025',
     role: 'Front-End Developer',
+    affiliation: 'PT Mitra Jasa Power',
     summary:
-      'Public company website paired with an operational logistics dashboard and interactive delivery-marker map.',
+      'Public company website paired with an operational logistics dashboard and interactive delivery-marker map synced with Laravel REST APIs.',
     description:
-      'I built the responsive Next.js front-end for PT Mitra Jasa Power, combining their public company profile with an operational logistics dashboard. The interface displays delivery markers on an interactive map and connects to a Laravel backend through REST APIs.',
+      'I built the responsive Next.js front-end for PT Mitra Jasa Power, combining their public company profile with an operational logistics dashboard. The interface displays delivery markers on an interactive map and connects to a Laravel backend through REST APIs for desktop and mobile teams.',
     outcomes: [
       { label: 'Interactive Map', detail: 'Live delivery markers for field operations', tone: 'cobalt' },
       { label: 'Next.js + Laravel', detail: 'Reusable UI synced with REST APIs', tone: 'marigold' },
       { label: 'Multi-Device', detail: 'Responsive layout for desktop and mobile teams', tone: 'mint' },
     ],
-    techStack: ['Next.js', 'React', 'Laravel', 'REST API', 'Maps'],
+    techStack: ['Next.js', 'React', 'Laravel', 'REST API', 'Interactive Maps'],
     image: '/mjp.png',
-  },
-  {
-    id: 'wigra',
-    code: 'PROJECT 02',
-    folderTheme: 'charcoal',
-    title: 'Wigra Production House',
-    subtitle: 'Company profile & modular Laravel CMS',
-    category: 'Web & Systems',
-    year: '2025',
-    role: 'Front-End Developer',
-    summary:
-      'React front-end views for an internal Laravel CMS plus a decoupled company profile fed by content APIs.',
-    description:
-      'I created the React views inside Wigra Production House Laravel CMS so their team could publish portfolio items without touching code, then built the public company profile consuming those microservice content APIs.',
-    outcomes: [
-      { label: 'CMS Views', detail: 'Modular React screens inside Laravel', tone: 'marigold' },
-      { label: 'API Driven', detail: 'Public site synced via content microservices', tone: 'mint' },
-      { label: 'Editorial Flow', detail: 'Faster portfolio publishing for the team', tone: 'blush' },
-    ],
-    techStack: ['React', 'Laravel', 'REST API', 'CMS', 'Microservices'],
-    image: '/wigra.png',
-  },
-  {
-    id: 'iquarium',
-    code: 'PROJECT 03',
-    folderTheme: 'marigold',
-    title: 'iQuarium Ecosystem',
-    subtitle: 'Android app, web portal & Laravel admin',
-    category: 'Mobile & AR',
-    year: '2024',
-    role: 'Front-End & Mobile Developer',
-    summary:
-      'Connected e-learning and e-commerce platform (FishPedia, FishMart, Training) for ornamental fish keepers.',
-    description:
-      'Built across three connected modules: an Android Studio (Java) mobile app, a responsive web storefront, and a Laravel admin panel. I worked on the UI screens and collaborated with the backend team to wire dynamic API data.',
-    outcomes: [
-      { label: '3 Modules', detail: 'FishPedia, FishMart, and Training in one system', tone: 'cobalt' },
-      { label: 'Cross-Platform', detail: 'Android Java app + web portal + Laravel admin', tone: 'mint' },
-      { label: 'Unified API', detail: 'Shared product and learning data across clients', tone: 'blush' },
-    ],
-    techStack: ['Android Studio', 'Java', 'Bootstrap', 'Laravel', 'REST API'],
-    image: '/iQuarium Mobile & Webiste.png',
-  },
-  {
-    id: 'ar-board-game',
-    code: 'PROJECT 04',
-    folderTheme: 'cream',
-    title: 'Mix & Juice AR Game',
-    subtitle: 'Physical cards paired with Unity AR tracking',
-    category: 'Mobile & AR',
-    year: '2024',
-    role: 'Game Product & Card Designer',
-    summary:
-      'Augmented reality board game combining custom printed game cards, box packaging, and Unity 3D tracking.',
-    description:
-      'I designed the printed card deck, outer packaging, and gameplay guide for Mix & Juice, aligning every physical card layout with real-time Unity AR image tracking so players trigger 3D assets directly on the table.',
-    outcomes: [
-      { label: 'Print + 3D', detail: 'Custom cards and box built for AR image targets', tone: 'marigold' },
-      { label: 'Unity AR', detail: 'Real-time card scanning on mobile devices', tone: 'cobalt' },
-      { label: 'Play Guide', detail: 'Clear rulebook for new players', tone: 'mint' },
-    ],
-    techStack: ['Unity', 'AR Tracking', 'C#', 'Card Design', '3D Modeling'],
-    image: '/ar.png',
-  },
-  {
-    id: 'hafidz-catering',
-    code: 'PROJECT 05',
-    folderTheme: 'mint',
-    title: 'Hafidz Catering App',
-    subtitle: 'Mobile ordering UI/UX case study',
-    category: 'UI/UX',
-    year: '2024',
-    role: 'UI/UX Designer',
-    summary:
-      'End-to-end mobile catering order flow covering user research, wireframes, design tokens, and Figma prototypes.',
-    description:
-      'I researched how individuals, schools, and event organizers order catering, then mapped the information architecture, wireframes, reusable component kit, and interactive Figma prototype to simplify bulk and daily orders.',
-    outcomes: [
-      { label: 'User Research', detail: 'Order flows mapped for personal, school, and event needs', tone: 'blush' },
-      { label: 'Design Kit', detail: 'Reusable Figma components and spacing tokens', tone: 'cobalt' },
-      { label: 'Prototype', detail: 'Clickable end-to-end checkout flow', tone: 'marigold' },
-    ],
-    techStack: ['Figma', 'User Research', 'Wireframing', 'Design System', 'Prototyping'],
-    image: '/ui_ux.png',
   },
 ];
 
@@ -249,9 +262,9 @@ export const playgroundItems = [
     title: 'Student Exchange Program, Guangdong Construction Polytechnic',
     period: 'Oct 2025',
     location: 'Guangdong, China',
-    caption: 'fully funded ipb exchange!',
+    caption: 'fully funded ipb exchange (90+)',
     story:
-      'Selected for a fully funded international exchange from IPB University. Completed hands-on labs in Power BI data visualization, drone technology, and 3D motion graphics with peers in Guangdong.',
+      'Selected for a fully funded international exchange from IPB University. Achieved 90+ academic scores across applied labs in Microsoft Power BI data visualization, drone technology, and 3D motion graphics with peers in Guangdong.',
     photo: '/china1.jpg',
     rotate: -2.4,
   },
@@ -265,7 +278,7 @@ export const playgroundItems = [
     location: 'Guangdong, China',
     caption: 'lab sessions in china',
     story:
-      'Built analytical dashboards with Power BI and explored foundational 3D modeling and motion graphics workflows during the academic mobility program.',
+      'Built analytical dashboards with Microsoft Power BI and completed foundational 3D modeling and motion graphics coursework with 90+ evaluations during the academic mobility program.',
     photo: '/china2.jpg',
     rotate: 1.8,
   },

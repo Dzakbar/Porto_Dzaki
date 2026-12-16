@@ -5,37 +5,46 @@ import Image from 'next/image';
 import {
   SiNextdotjs,
   SiReact,
-  SiJavascript,
-  SiPython,
+  SiTypescript,
   SiTailwindcss,
-  SiBootstrap,
-  SiNumpy,
+  SiPython,
   SiPandas,
-  SiUnity,
+  SiScikitlearn,
   SiPostgresql,
+  SiQgis,
+  SiExpress,
+  SiLaravel,
+  SiDocker,
+  SiGitlab,
   SiFigma,
-  SiGithub,
+  SiVitest,
 } from 'react-icons/si';
-import { FaChartBar } from 'react-icons/fa';
+import { FaChartBar, FaVial } from 'react-icons/fa';
 import { career, profile, skillStickers, toolGroups } from '@/data/portfolio';
 import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap';
 import styles from './AboutCareer.module.css';
 
 const iconMap = {
+  powerbi: FaChartBar,
+  python: SiPython,
+  pandas: SiPandas,
+  scikitlearn: SiScikitlearn,
+  postgresql: SiPostgresql,
+  qgis: SiQgis,
   nextjs: SiNextdotjs,
   react: SiReact,
-  javascript: SiJavascript,
-  python: SiPython,
+  typescript: SiTypescript,
+  express: SiExpress,
+  laravel: SiLaravel,
   tailwind: SiTailwindcss,
-  bootstrap: SiBootstrap,
-  numpy: SiNumpy,
-  pandas: SiPandas,
-  matplotlib: FaChartBar,
-  unity: SiUnity,
-  sql: SiPostgresql,
+  docker: SiDocker,
+  playwright: FaVial,
+  vitest: SiVitest,
+  gitlab: SiGitlab,
   figma: SiFigma,
-  github: SiGithub,
 };
+
+const totalTools = toolGroups.reduce((sum, group) => sum + group.items.length, 0);
 
 function SkillIcon({ type }) {
   if (type === 'code') {
@@ -176,7 +185,7 @@ export default function AboutCareer() {
             <p className={styles.eduProgram}>{profile.education.program}</p>
             <div className={styles.eduMeta}>
               <span>{profile.education.period}</span>
-              <span>GPA {profile.education.gpa}</span>
+              <span>{profile.education.highlight}</span>
             </div>
           </aside>
         </div>
@@ -252,7 +261,7 @@ export default function AboutCareer() {
         <div className={styles.stackStrip} data-about="reveal">
           <div className={styles.stackHeader}>
             <h3 className={styles.stackTitle}>TOOLBOX IN DAILY USE</h3>
-            <span className={styles.stackCount}>13 tools</span>
+            <span className={styles.stackCount}>{totalTools} tools</span>
           </div>
 
           <div className={styles.stackGroups}>

@@ -311,7 +311,20 @@ export default function Projects() {
                   <div className={styles.sheetTags}>
                     <span className={styles.sheetTag}>{selectedProject.category}</span>
                     <span className={styles.sheetTag}>{selectedProject.year}</span>
+                    {selectedProject.affiliation && (
+                      <span className={styles.sheetTag}>{selectedProject.affiliation}</span>
+                    )}
                   </div>
+                  {selectedProject.url && (
+                    <a
+                      href={selectedProject.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.sheetLinkBtn}
+                    >
+                      {selectedProject.urlLabel || 'VISIT PROJECT'} ↗
+                    </a>
+                  )}
                 </div>
 
                 <dl className={styles.swatchMetaGrid}>
